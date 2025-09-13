@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StockScanner Web</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>📈 StockScanner Web</h1>
+      <p>20일 신고가 + 거래량 배수 기반 신호 (교육/연구용)</p>
+    </header>
+
+    <section class="panel">
+      <label>종목 목록 (쉼표로 구분):</label>
+      <textarea id="universe" rows="2">AAPL, MSFT, NVDA, 005930.KS, 000660.KS, 035420.KS</textarea>
+
+      <div class="grid">
+        <div><label>총자본</label><input id="capital" type="number" value="5000000" /></div>
+        <div><label>리스크(%)</label><input id="risk" type="number" value="0.5" step="0.1" /></div>
+        <div><label>Lookback(일 고가)</label><input id="lookback" type="number" value="20" /></div>
+        <div><label>거래량 평균(일)</label><input id="volavg" type="number" value="20" /></div>
+        <div><label>거래량 배수</label><input id="volmult" type="number" value="1.5" step="0.1" /></div>
+        <div><label>ATR 기간</label><input id="atrwin" type="number" value="14" /></div>
+        <div><label>손절(ATR 배)</label><input id="atrmult" type="number" value="2.0" step="0.1" /></div>
+        <div><label>타겟 R (쉼표)</label><input id="targets" value="1.0,2.0" /></div>
+      </div>
+
+      <button id="scanBtn">스캔 실행</button>
+      <span id="status"></span>
+    </section>
+
+    <section>
+      <table id="result">
+        <thead>
+          <tr>
+            <th>종목</th><th>날짜</th><th>매수가</th><th>손절가</th><th>1R</th><th>2R</th><th>수량</th><th>메모</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer><small>※ 본 사이트는 투자 권유가 아닌 교육/연구용입니다.</small></footer>
+    <script src="/main.js"></script>
+  </body>
+</html>
